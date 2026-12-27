@@ -212,3 +212,13 @@ $titlebutton-min:                        $button-min;
 // workaround for GTK3 @placeholder_text_color which doesn't allow translucent colors
 
 $placeholder_text_color:                if($variant == 'light', mix($black, $base, percentage(0.6)), mix($white, $base, percentage(0.7)));
+
+@if $colorscheme == 'onedark' {
+  $link: if($variant == 'dark', $one-link, $blue-dark);
+  $text: if($variant == 'dark', $one-text, $grey-800);
+  $titlebar-text: if($topbar == 'dark', $grey-200, $grey-800);
+  $titlebar-backdrop: if($topbar == 'dark', $grey-800, $grey-050);
+  $suggested: if($theme == 'default' or $theme == 'blue', $one-action, $primary);
+  $destructive: $red-dark;
+  $overlay-selected: rgba($primary, if($variant == 'dark', 0.32, 0.18));
+}

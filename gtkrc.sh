@@ -258,6 +258,19 @@ make_gtkrc() {
     esac
   fi
 
+  if [[ $ctype == -OneDark ]]; then
+    background_light='#f9f9ff'
+    background_dark='#21252b'
+    background_darker='#3a404b'
+    background_alt='#434a58'
+    titlebar_light='#e9edf4'
+    titlebar_dark='#323742'
+    if [[ -z $theme || $theme == -Blue ]]; then
+      theme_color='#4067b2'
+      if [[ $color == -Dark ]]; then theme_color='#4d78cc'; fi
+    fi
+  fi
+
   cp -r "${GTKRC_DIR}/gtkrc${ELSE_DARK:-}-default"                              "${THEME_DIR}/gtk-2.0/gtkrc"
   sed -i "s/#FFFFFF/${background_light}/g"                                      "${THEME_DIR}/gtk-2.0/gtkrc"
   sed -i "s/#2C2C2C/${background_dark}/g"                                       "${THEME_DIR}/gtk-2.0/gtkrc"
@@ -270,5 +283,8 @@ make_gtkrc() {
   else
     sed -i "s/#009688/${theme_color}/g"                                         "${THEME_DIR}/gtk-2.0/gtkrc"
     sed -i "s/#F2F2F2/${titlebar_light}/g"                                      "${THEME_DIR}/gtk-2.0/gtkrc"
+  fi
+  if [[ $ctype == -OneDark && $color == -Dark ]]; then
+    sed -i 's/text_color:#f9f9ff/text_color:#abb2bf/g; s/"fg_color:#f9f9ff/"fg_color:#abb2bf/g; s/bg_color:#21252b/bg_color:#282c34/g; s/#8AB4F8/#61afef/g; s/#CE93D8/#c678dd/g' "$THEME_DIR/gtk-2.0/gtkrc"
   fi
 }

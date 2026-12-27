@@ -1453,7 +1453,7 @@ window.background.chromium {
   color: $text;
 
   &:backdrop {
-    background-color: gtkmix($text, $background, 10%);
+    background-color: mix($text, $background, 10%);
   }
 
   headerbar.header-bar.titlebar {
@@ -1461,10 +1461,10 @@ window.background.chromium {
     background-color: $titlebar;
     color: $titlebar-text;
     box-shadow: inset 0 1px rgba(white, 0.1);
-    border-radius: $window-radius $window-border 0 0;
+    border-radius: $window-radius $window-radius 0 0;
 
     &:backdrop {
-      background-color: gtkmix($titlebar-text, $titlebar, 6%);
+      background-color: mix($titlebar-text, $titlebar, 6%);
       color: $titlebar-text-disabled;
     }
 

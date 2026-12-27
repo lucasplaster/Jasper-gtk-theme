@@ -343,11 +343,11 @@ toolbarview.undershoot-bottom scrolledwindow {
   }
 
   banner > revealer > widget {
-    background-color: gtkmix($primary, $base-alt, 30%);
+    background-color: mix($primary, $base-alt, 30%);
     color: $text;
 
     &:backdrop {
-      background-color: gtkmix($primary, $base-alt, 30%);
+      background-color: mix($primary, $base-alt, 30%);
     }
   }
 
@@ -408,11 +408,11 @@ toolbarview.undershoot-bottom scrolledwindow {
   }
 
   banner > revealer > widget {
-    background-color: gtkmix($primary, $base, 30%);
+    background-color: mix($primary, $base, 30%);
     color: $text;
 
     &:backdrop {
-      background-color: gtkmix($primary, $base, 30%);
+      background-color: mix($primary, $base, 30%);
     }
   }
 
