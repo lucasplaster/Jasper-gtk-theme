@@ -1,5 +1,15 @@
 #! /usr/bin/env bash
 
+set -eo pipefail
+cd "$(dirname "$0")"
+SRC_DIR="$PWD/src"
+source tools/compile.sh
+case "$*" in
+  "") ;;
+  "--tweaks onedark") scheme=onedark ;;
+  *) echo "Usage: ./build.sh [--tweaks onedark]" >&2; exit 2 ;;
+esac
+
 # Check command availability
 function has_command() {
   command -v $1 > /dev/null
@@ -30,10 +40,15 @@ fi
 cp -rf src/sass/_tweaks.scss src/sass/_tweaks-temp.scss
 cp -rf src/sass/gnome-shell/_common.scss src/sass/gnome-shell/_common-temp.scss
 
+if [[ ${scheme:-} == onedark ]]; then
+  onedark_color
+  sed -i 's/widgets-40-0/widgets-48-0/;s/extensions-40-0/extensions-46-0/' src/sass/gnome-shell/_common-temp.scss
+fi
+
 for color in "${_COLOR_VARIANTS[@]}"; do
-  sassc $SASSC_OPT src/main/gtk-3.0/gtk${color}.{scss,css}
+  compile_gtk "src/main/gtk-3.0/gtk${color}.scss" "src/main/gtk-3.0/gtk${color}.css"
   echo "==> Generating the 3.0 gtk${color}.css..."
-  sassc $SASSC_OPT src/main/gtk-4.0/gtk${color}.{scss,css}
+  compile_gtk "src/main/gtk-4.0/gtk${color}.scss" "src/main/gtk-4.0/gtk${color}.css"
   echo "==> Generating the 4.0 gtk${color}.css..."
   sassc $SASSC_OPT src/main/gnome-shell/gnome-shell${color}.{scss,css}
   echo "==> Generating the gnome-shell${color}.css..."

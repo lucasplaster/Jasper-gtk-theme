@@ -1,0 +1,20 @@
+@if $colorscheme == 'onedark' {
+  #overviewGroup, .workspace-background { background-color: $grey-700; }
+  #panel, #panel .panel-corner { background-color: rgba($panel-solid, $panel_opacity); }
+  .popup-menu .popup-menu-content { background-color: $background; }
+  .modal-dialog, .quick-toggle-menu { background-color: $base-alt !important; }
+  .message { background-color: $surface; color: on($surface); }
+  .message:hover { background-color: mix(on($surface), $surface, 8%); }
+  .shell-link { color: $link; }
+  .quick-toggle:checked, .quick-toggle-has-menu .quick-toggle-menu-button:checked {
+    background-color: $suggested !important;
+    color: on($suggested);
+    &:hover { background-color: lighten($suggested, 3%) !important; }
+    &:active { background-color: darken($suggested, 5%) !important; }
+  }
+  .toggle-switch:checked {
+    background-color: $primary;
+    color: on($primary);
+    &:hover { background-color: lighten($primary, 4%); color: on($primary); }
+  }
+}

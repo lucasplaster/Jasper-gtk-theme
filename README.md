@@ -1,10 +1,36 @@
-## Jasper gtk theme
+# Jasper · One Dark Pro
+
+This fork adds a One Dark Pro palette to [Jasper](https://github.com/vinceliuice/Jasper-gtk-theme). The dark colors follow [Adwaita One Dark](https://github.com/lonr/adwaita-one-dark). The light variant uses a complementary palette.
+
+[Guia em português](docs/ONE-DARK.md) · [Releases](https://github.com/lucasplaster/Jasper-gtk-theme/releases)
+
+## Install One Dark Pro
+
+Run one of these commands from the repository root with Bash and sassc installed.
+
+```bash
+# Dark only
+./install.sh -c dark --tweaks onedark
+
+# Standard, light and dark
+./install.sh --tweaks onedark
+```
+
+Select **Jasper-Dark-OneDark** in GNOME Tweaks. Enable the User Themes extension for the Shell. The optional `-l` flag changes the user's GTK 4 configuration links. Back up any custom configuration first.
+
+## Build and distribute
+
+Run `./build.sh --tweaks onedark` to build CSS or `./release/onedark.sh` to test and package all three variants. The package script requires Python 3, GNU tar and xz. It writes `release/Jasper-OneDark.tar.xz`. A push of an `onedark-v*` tag triggers a GitHub release. Manual runs only build the artifact.
+
+Both scripts append [the Nautilus path bar fix](src/sass/gtk/nautilus-pathbar.css) once at the end of each GTK 3 and 4 stylesheet. Change the [SCSS palette](src/sass/_color-palette-onedark.scss) to customize the colors. Regenerate the included GTK control PNGs with `./tools/render-onedark.sh` and Inkscape 1.4 when needed.
+
+## Original Jasper preview
 
 ![Jasper](preview.png?raw=true)
 
-## Donate
+## Support the original Jasper author
 
-If you like my project, you can buy me a coffee:
+Donations go to the original author, vinceliuice.
 
 <span class="paypal"><a href="https://www.paypal.me/vinceliuice" title="Donate to this project using Paypal"><img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal donate button" /></a></span>
 
@@ -51,8 +77,8 @@ Run the following commands in the terminal:
 -r, --remove,
 -u, --uninstall         Uninstall/Remove installed themes
 
---tweaks                Specify versions for tweaks [(nord|dracula)|black|macos] (only nord and dracula can not mix use with!)
-                        1. nord/dracula: Nord/Dracula ColorScheme version
+--tweaks                Specify versions for tweaks [onedark|nord|dracula|black|macos] (choose one palette)
+                        1. onedark, nord or dracula for the color palette
                         2. black:        Blackness color version
                         3. macos:        Macos style windows button
 

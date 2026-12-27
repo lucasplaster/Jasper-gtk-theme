@@ -3904,7 +3904,7 @@ row.expander {
     }
 
     &:disabled {
-      filter: Opacity(var(0.35));
+      filter: opacity(0.35);
     }
   }
 
